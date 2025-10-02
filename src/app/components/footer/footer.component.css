@@ -1,0 +1,16 @@
+footer {
+  backdrop-filter: blur(var(--glass-blur));
+  background: var(--glass);
+  bottom: 0;
+  padding: 1em;
+  position: fixed;
+  text-align: center;
+  width: 100%;
+  z-index: 1000;
+}
+
+footer a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}

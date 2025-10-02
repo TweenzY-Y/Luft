@@ -1,0 +1,12 @@
+header {
+  backdrop-filter: blur(var(--glass-blur));
+  background: var(--glass);
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo {
+  width: var(--logo-width);
+}

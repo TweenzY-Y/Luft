@@ -1,0 +1,9 @@
+.circle-svg {
+  filter: drop-shadow(0 0px 10px var(--secondary));
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  transition: stroke-dashoffset 0.05s linear;
+  width: 100%;
+}

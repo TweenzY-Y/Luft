@@ -1,0 +1,25 @@
+.arrow-left,
+.arrow-right {
+  animation: arrow-pulse 2s ease-in-out infinite;
+  color: var(--accent);
+  height: 45px;
+  width: 30px;
+}
+.arrow-left {
+  animation-delay: 0s;
+}
+
+.arrow-right {
+  animation-delay: 0.1s;
+}
+@keyframes arrow-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}

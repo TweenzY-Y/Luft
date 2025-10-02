@@ -1,0 +1,76 @@
+.breathing-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+}
+
+.circle-wrapper {
+  align-items: center;
+  display: flex;
+  height: 300px;
+  justify-content: center;
+  position: relative;
+  width: 300px;
+}
+
+.circle-content {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.instruction-header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.breathing-text {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.breathing-text h2 {
+  animation: pulse 2s ease-in-out infinite;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+  max-width: min-content;
+  text-wrap: wrap;
+}
+.instruction {
+  color: var(--text);
+  font-size: 1rem;
+  text-align: center;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 768px) {
+  .circle-wrapper {
+    height: 250px;
+    width: 250px;
+  }
+
+  .breathing-text h2 {
+    font-size: 1rem;
+  }
+}
