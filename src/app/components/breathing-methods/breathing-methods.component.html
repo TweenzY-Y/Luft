@@ -1,7 +1,7 @@
 <div class="methods-container">
   <div class="methods-grid">
+    @for (method of breathingMethods; track $index) {
     <button
-      *ngFor="let method of breathingMethods"
       class="method-card"
       [style.border-color]="method.color"
       (click)="selectMethod(method)"
@@ -12,5 +12,6 @@
 
       <h3 class="method-name">{{ method.name }}</h3>
     </button>
+    }
   </div>
 </div>

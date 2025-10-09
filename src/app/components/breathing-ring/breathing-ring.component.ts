@@ -1,16 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { BreathingMethod } from '../breathing-methods/breathing-methods.component';
+import { BreathingPhase } from '../../constants/breathing-methods.constants';
 import {
   ArrowLeftComponent,
   ArrowRightComponent,
   ProgressCircle,
 } from '../../svgs';
-
-interface BreathingPhase {
-  action: 'inhale' | 'hold' | 'exhale';
-  duration: number; // in seconds
-}
 
 @Component({
   selector: 'app-breathing-ring',
@@ -27,26 +23,6 @@ interface BreathingPhase {
 export class BreathingRingComponent implements OnChanges {
   @Input() method?: BreathingMethod;
 
-  // Breathing modes
-  modes: Record<string, BreathingPhase[]> = {
-    relax: [
-      { action: 'inhale', duration: 5 },
-      { action: 'exhale', duration: 5 },
-    ],
-    concentration: [
-      { action: 'inhale', duration: 4 },
-      { action: 'hold', duration: 4 },
-      { action: 'exhale', duration: 4 },
-      { action: 'hold', duration: 4 },
-    ],
-    sleep: [
-      { action: 'inhale', duration: 4 },
-      { action: 'hold', duration: 7 },
-      { action: 'exhale', duration: 8 },
-    ],
-  };
-
-  currentMode: keyof typeof this.modes = 'relax';
   currentPhaseIndex = 0;
   currentPhase?: BreathingPhase;
 
@@ -56,40 +32,28 @@ export class BreathingRingComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (changes['method'] && this.method) {
-      this.setMode(
-        this.method.id === 'stress'
-          ? 'relax'
-          : this.method.id === 'concentration'
-          ? 'concentration'
-          : 'sleep'
-      );
+      this.resetSession();
     }
   }
 
   onRingClick() {
     if (this.isRunning) {
-      if (this.intervalId) {
-        clearInterval(this.intervalId);
-        this.intervalId = null;
-      }
-
-      this.progress = 0;
-      this.isRunning = false;
-      this.currentPhaseIndex = 0;
-      this.currentPhase = undefined;
+      this.stopSession();
     } else {
       this.startPhase();
     }
   }
 
-  startPhase() {
-    const phases = this.modes[this.currentMode];
+  private startPhase() {
+    if (!this.method) return;
+
+    const phases = this.method.phases;
     this.currentPhase = phases[this.currentPhaseIndex];
     this.progress = 0;
     this.isRunning = true;
 
-    const cycleDuration = this.currentPhase.duration * 1000;
-    const updateInterval = 5;
+    const cycleDuration = this.currentPhase.duration * 1000; // ms
+    const updateInterval = 5; // ms
     const increment = (100 / cycleDuration) * updateInterval;
 
     if (this.intervalId) {
@@ -113,17 +77,31 @@ export class BreathingRingComponent implements OnChanges {
     }, updateInterval);
   }
 
-  nextPhase() {
-    const phases = this.modes[this.currentMode];
+  private nextPhase() {
+    if (!this.method) return;
+
+    const phases = this.method.phases;
     this.currentPhaseIndex = (this.currentPhaseIndex + 1) % phases.length;
     this.currentPhase = phases[this.currentPhaseIndex];
   }
 
-  setMode(mode: keyof typeof this.modes) {
+  private stopSession() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+
+    this.progress = 0;
+    this.isRunning = false;
+    this.currentPhaseIndex = 0;
+    this.currentPhase = undefined;
+  }
+
+  private resetSession() {
     if (this.intervalId) {
       clearInterval(this.intervalId);
     }
-    this.currentMode = mode;
+
     this.currentPhaseIndex = 0;
     this.progress = 0;
     this.currentPhase = undefined;

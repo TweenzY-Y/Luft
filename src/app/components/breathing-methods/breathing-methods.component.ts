@@ -1,25 +1,22 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule, NgComponentOutlet } from '@angular/common';
-import { ConcentrationIcon, SleepIcon, StressIcon } from '../../svgs';
-import { BREATHING_METHODS } from '../../constants/breathing-methods.constants';
+import {
+  BREATHING_METHODS,
+  BreathingPhase,
+} from '../../constants/breathing-methods.constants';
 
 export interface BreathingMethod {
   id: string;
   name: string;
   icon: any;
   color: string;
+  phases: BreathingPhase[];
 }
 
 @Component({
   selector: 'app-breathing-methods',
   standalone: true,
-  imports: [
-    CommonModule,
-    NgComponentOutlet,
-    StressIcon,
-    ConcentrationIcon,
-    SleepIcon,
-  ],
+  imports: [CommonModule, NgComponentOutlet],
   templateUrl: './breathing-methods.component.html',
   styleUrl: './breathing-methods.component.css',
 })

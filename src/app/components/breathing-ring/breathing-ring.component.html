@@ -1,33 +1,26 @@
 <div class="breathing-container">
-  <h2 *ngIf="method">{{ method.name }} mode</h2>
-
+  <h2>{{ method?.name }} mode</h2>
   <div class="circle-wrapper" (click)="onRingClick()">
     <app-progress-circle [progress]="progress"></app-progress-circle>
     <div class="circle-content">
       <div class="breathing-text">
         <div class="instruction-header">
           <app-arrow-left></app-arrow-left>
-          <h2 *ngIf="currentPhase; else startText">
-            {{
-              currentPhase.action === "inhale"
-                ? "INHALE"
-                : currentPhase.action === "exhale"
-                ? "EXHALE"
-                : "HOLD"
-            }}
-          </h2>
-          <ng-template #startText>
-            <h2>Click to start</h2>
-          </ng-template>
+          @if (currentPhase){
+          <h2>{{ currentPhase.action.toUpperCase() }}</h2>
+          } @else {
+          <h2>Click to start</h2>
+          }
           <app-arrow-right></app-arrow-right>
         </div>
-        <p *ngIf="currentPhase">
+        @if (currentPhase){
+        <p>
           {{ currentPhase.duration * (1 - progress / 100) | number : "1.0-0" }}s
         </p>
+        }
       </div>
     </div>
   </div>
-
   <p class="instruction">
     Click the circle to start and follow the instructions inside
   </p>
