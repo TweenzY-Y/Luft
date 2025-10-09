@@ -1,27 +1,112 @@
 # Luft
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+<div align="center" id="Luft">
 
-## Development server
+**Luft** to interaktywna aplikacja webowa do ćwiczeń oddechowych, która pomaga w redukcji stresu, poprawie koncentracji i osiągnięciu spokoju.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+[Demo na żywo](https://luft-phi.vercel.app) | [Zgłoś Problem](../../issues) | [Funkcje](#-funkcje)
 
-## Code scaffolding
+</div>
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## 📖 O Projekcie
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+**Luft** to nowoczesna aplikacja stworzona w Angularze, która prowadzi użytkownika przez różne techniki oddechowe. Aplikacja oferuje wizualne wskazówki w postaci animowanego koła postępu, które wypełnia się synchronicznie z fazami oddechu.
 
-## Running unit tests
+### 🎯 Dla kogo?
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Osób praktykujących medytację i mindfulness
+- Profesjonalistów szukających szybkiego odprężenia w ciągu dnia
+- Osób mających problemy ze snem
+- Studentów potrzebujących lepszej koncentracji
+- Każdego, kto chce zadbać o swoje zdrowie psychiczne
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## ✨ Funkcje
 
-## Further help
+### 🎨 Tryby Oddychania
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+<table>
+  <tr>
+    <td align="center">
+      <b>Redukcja Stresu</b><br>
+      <sub>Oddech uspokajający<br>dla rozluźnienia</sub>
+    </td>
+    <td align="center">
+      <b>Koncentracja</b><br>
+      <sub>Zwiększenie koncentracji<br>i produktywności</sub>
+    </td>
+    <td align="center">
+      <b>Sen i Spokój</b><br>
+      <sub>Przygotowanie do snu<br>i głęboki relaks</sub>
+    </td>
+  </tr>
+</table>
+
+### 🎭 Kluczowe Elementy
+
+- **Wizualizacja Postępu** - Animowane koło z gradientowym wypełnieniem pokazuje fazę oddechu
+- **Intuicyjny Timer** - Licznik odliczający sekundy w każdej fazie oddechu
+- **Responsywny Design** - Działa perfekcyjnie na każdym urządzeniu
+
+---
+
+## 🎬 Demo
+
+![Luft App Demo](./docs/demo.gif)
+
+> *Wybierz jeden z dostępnych trybów i kliknij na koło, aby rozpocząć sesję oddechową. Śledź instrukcje i pozwól aplikacji prowadzić Twój oddech.*
+
+---
+
+## 🛠️ Technologie
+
+<div align="center">
+
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![SVG](https://img.shields.io/badge/SVG-FFB13B?style=for-the-badge&logo=svg&logoColor=black)
+
+</div>
+
+---
+
+## Pomysły na rozwój
+
+- [ ] Dodanie dźwięków/muzyki w tle
+- [ ] Tracking statystyk sesji oddechowych
+- [ ] Powiadomienia przypominające o ćwiczeniach
+- [ ] Tryb ciemny/jasny
+- [ ] Więcej trybów oddychania
+
+---
+
+
+
+## 👨‍💻 Autor
+
+**Dariusz Reimann**
+
+- GitHub: [@TweenzY-Y](https://github.com/TweenzY-Y)
+- LinkedIn: [Dariusz Reimann](https://www.linkedin.com/in/dariusz-reimann-576053299/)
+- Email: reimanndariusz0@gmail.com
+
+---
+
+## 🙏 Podziękowania
+
+Specjalne podziękowania dla firmy Xelerit za możliwość wykonania tego projektu w ramach rekrutacji
+
+---
+
+<div align="center">
+
+**Oddychaj głęboko, żyj spokojnie**
+
+[⬆ Powrót do góry](#Luft)
+
+</div>
